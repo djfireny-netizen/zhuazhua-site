@@ -1,936 +1,560 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>爪爪聊 - 听见毛孩子的心声 | AI宠物聊天</title>
-  <meta name="description" content="爪爪聊用AI为你的宠物创造独一无二的灵魂与性格，让你随时随地听见毛孩子的心声。支持猫咪、狗狗等多种宠物。" />
+  <title>爪爪聊 PawChat — 留一個小角落，和毛孩聊聊</title>
+  <meta name="description" content="爪爪聊用 AI 為你的毛孩打造專屬性格，隨時聊天、分享照片與日常陪伴。支援繁體中文、簡體中文與 English。" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>" />
   <style>
-    /* ===== Design Tokens ===== */
     :root {
-      --color-primary: #FF6B6B;
-      --color-primary-light: #FF8E8E;
-      --color-primary-dark: #E85555;
-      --color-accent: #FFB347;
-      --color-accent-light: #FFCC80;
-      --color-warm-bg: #FFF9F5;
-      --color-cream: #FFF5EE;
-      --color-lavender: #F0E6FF;
-      --color-lavender-deep: #C9A8FF;
-      --color-mint: #E8F8F0;
-      --color-mint-deep: #7ECDA0;
-      --color-peach: #FFE8DC;
-      --color-text-primary: #2D2D2D;
-      --color-text-secondary: #6B6B6B;
-      --color-text-muted: #9B9B9B;
-      --color-border: #F0E8E2;
-      --color-white: #FFFFFF;
-
-      --shadow-soft: 0 4px 20px rgba(255, 107, 107, 0.08);
-      --shadow-card: 0 8px 32px rgba(255, 107, 107, 0.1);
-      --shadow-hover: 0 12px 40px rgba(255, 107, 107, 0.18);
-
-      --gradient-hero: linear-gradient(160deg, #FFF9F5 0%, #FFE8DC 40%, #F0E6FF 100%);
-      --gradient-primary: linear-gradient(135deg, #FF6B6B, #FFB347);
-      --gradient-card-1: linear-gradient(145deg, #FFF5EE, #FFE8DC);
-      --gradient-card-2: linear-gradient(145deg, #E8F8F0, #D4F1E0);
-      --gradient-card-3: linear-gradient(145deg, #FFF0E0, #FFE0C0);
-      --gradient-card-4: linear-gradient(145deg, #F0E6FF, #E0D4FF);
-
-      --radius-sm: 8px;
+      --bg: #FAF6F2;
+      --surface: #FFFFFF;
+      --surface-soft: #F4EDE6;
+      --border: #EDE4DC;
+      --ink: #1F1917;
+      --ink-secondary: #5F544E;
+      --ink-muted: #8E817A;
+      --accent: #E8635A;
+      --accent-dark: #D14F47;
+      --accent-soft: rgba(232, 99, 90, 0.1);
       --radius-md: 16px;
       --radius-lg: 24px;
-      --radius-xl: 32px;
       --radius-full: 9999px;
-
-      --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
-
-      --transition-base: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      --transition-bounce: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      --shadow-sm: 0 4px 18px rgba(31, 25, 23, 0.04);
+      --shadow-md: 0 12px 32px rgba(31, 25, 23, 0.06);
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang TC", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
     }
 
-    /* ===== Reset & Base ===== */
-    *, *::before, *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      font-size: 16px;
-    }
-
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
     body {
-      font-family: var(--font-family);
-      color: var(--color-text-primary);
-      background: var(--color-white);
-      line-height: 1.6;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
     }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-dark); }
 
-    img {
-      max-width: 100%;
-      height: auto;
-      display: block;
-    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 88px 0; }
+    .section-title { font-size: 2rem; font-weight: 700; text-align: center; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .section-subtitle { font-size: 1.05rem; color: var(--ink-secondary); text-align: center; max-width: 540px; margin: 0 auto 48px; }
 
-    a {
-      color: var(--color-primary);
-      text-decoration: none;
-      transition: var(--transition-base);
-    }
-
-    a:hover {
-      color: var(--color-primary-dark);
-    }
-
-    /* ===== Utility ===== */
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    .section-title {
-      font-size: 2rem;
-      font-weight: 700;
-      text-align: center;
-      margin-bottom: 12px;
-      letter-spacing: -0.02em;
-    }
-
-    .section-subtitle {
-      font-size: 1.1rem;
-      color: var(--color-text-secondary);
-      text-align: center;
-      margin-bottom: 56px;
-      max-width: 520px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    /* ===== Navigation ===== */
+    /* Nav */
     nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--color-border);
-      transition: var(--transition-base);
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(250, 246, 242, 0.88);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
     }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 64px;
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .nav-logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; color: var(--ink); }
+    .nav-logo-badge {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+      display: grid; place-items: center; font-size: 1.05rem;
     }
+    .nav-right { display: flex; align-items: center; gap: 24px; }
+    .nav-links { display: flex; align-items: center; gap: 24px; list-style: none; }
+    .nav-links a { color: var(--ink-secondary); font-size: 0.92rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--ink); }
 
-    .nav-logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--color-text-primary);
+    .lang-switch {
+      display: inline-flex; padding: 3px; border-radius: var(--radius-full);
+      background: var(--surface); border: 1px solid var(--border);
     }
-
-    .nav-logo span {
-      font-size: 1.5rem;
+    .lang-btn {
+      border: none; background: transparent; color: var(--ink-secondary);
+      font-family: var(--font); font-size: 0.8rem; font-weight: 600;
+      padding: 5px 11px; border-radius: var(--radius-full); cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
     }
+    .lang-btn.active { background: var(--accent); color: #FFFFFF; }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 32px;
-      list-style: none;
+    /* Hero */
+    .hero { padding: 72px 0 88px; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 14px; border-radius: var(--radius-full);
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--accent); font-size: 0.84rem; font-weight: 600; margin-bottom: 20px;
     }
-
-    .nav-links a {
-      color: var(--color-text-secondary);
-      font-size: 0.95rem;
-      font-weight: 500;
-      position: relative;
+    .hero h1 { font-size: 3rem; line-height: 1.16; letter-spacing: -0.03em; margin-bottom: 18px; }
+    .hero h1 span { color: var(--accent); }
+    .hero-desc { font-size: 1.08rem; color: var(--ink-secondary); max-width: 460px; margin-bottom: 32px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 28px; border-radius: var(--radius-full);
+      background: var(--accent); color: #FFFFFF; font-weight: 600; font-size: 0.98rem;
+      box-shadow: 0 8px 20px rgba(232, 99, 90, 0.22);
     }
-
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: -4px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: var(--gradient-primary);
-      border-radius: 1px;
-      transition: var(--transition-base);
+    .btn-primary:hover { background: var(--accent-dark); color: #FFFFFF; }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 24px; border-radius: var(--radius-full);
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--ink); font-weight: 600; font-size: 0.98rem;
     }
+    .btn-secondary:hover { border-color: var(--ink-muted); color: var(--ink); }
+    .hero-media img { border-radius: 28px; border: 1px solid var(--border); box-shadow: var(--shadow-md); }
 
-    .nav-links a:hover {
-      color: var(--color-primary);
+    /* Features */
+    .features-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-sm);
     }
-
-    .nav-links a:hover::after {
-      width: 100%;
-    }
-
-    /* Mobile menu */
-    .nav-toggle {
-      display: none;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 8px;
-    }
-
-    .nav-toggle svg {
-      width: 24px;
-      height: 24px;
-      stroke: var(--color-text-primary);
-    }
-
-    /* ===== Hero ===== */
-    .hero {
-      padding: 120px 0 80px;
-      background: var(--gradient-hero);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -200px;
-      right: -200px;
-      width: 500px;
-      height: 500px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 179, 71, 0.15) 0%, transparent 70%);
-    }
-
-    .hero-content {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
-      align-items: center;
-    }
-
-    .hero-text {
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 16px;
-      background: var(--color-white);
-      border-radius: var(--radius-full);
-      font-size: 0.85rem;
-      color: var(--color-primary);
-      font-weight: 600;
-      box-shadow: var(--shadow-soft);
-      margin-bottom: 24px;
-    }
-
-    .hero h1 {
-      font-size: 3.2rem;
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-      margin-bottom: 20px;
-    }
-
-    .hero h1 .highlight {
-      background: var(--gradient-primary);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .hero-desc {
-      font-size: 1.15rem;
-      color: var(--color-text-secondary);
-      line-height: 1.8;
-      margin-bottom: 36px;
-      max-width: 440px;
-    }
-
-    .hero-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 14px 32px;
-      background: var(--gradient-primary);
-      color: var(--color-white);
-      font-size: 1rem;
-      font-weight: 600;
-      border: none;
-      border-radius: var(--radius-full);
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(255, 107, 107, 0.3);
-      transition: var(--transition-bounce);
-    }
-
-    .hero-cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 32px rgba(255, 107, 107, 0.4);
-      color: var(--color-white);
-    }
-
-    .hero-image {
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-image img {
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-card);
-    }
-
-    /* ===== Features ===== */
-    .features {
-      padding: 100px 0;
-      background: var(--color-white);
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-    }
-
-    .feature-card {
-      padding: 40px 32px;
-      border-radius: var(--radius-lg);
-      transition: var(--transition-bounce);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .feature-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-hover);
-    }
-
-    .feature-card:nth-child(1) { background: var(--gradient-card-1); }
-    .feature-card:nth-child(2) { background: var(--gradient-card-2); }
-    .feature-card:nth-child(3) { background: var(--gradient-card-3); }
-    .feature-card:nth-child(4) { background: var(--gradient-card-4); }
-
     .feature-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: var(--radius-md);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.6rem;
-      margin-bottom: 20px;
-      background: rgba(255, 255, 255, 0.7);
-      backdrop-filter: blur(8px);
+      width: 46px; height: 46px; border-radius: 14px;
+      background: var(--accent-soft); color: var(--accent);
+      display: grid; place-items: center; font-size: 1.35rem; margin-bottom: 18px;
+    }
+    .card h3 { font-size: 1.18rem; margin-bottom: 10px; letter-spacing: -0.01em; }
+    .card p { font-size: 0.95rem; color: var(--ink-secondary); line-height: 1.72; }
+
+    /* Memorial */
+    .memorial-card {
+      max-width: 720px; margin: 0 auto; text-align: center;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 28px; padding: 48px 36px; box-shadow: var(--shadow-sm);
+    }
+    .memorial-img {
+      width: 156px; height: 156px; border-radius: 50%; object-fit: cover;
+      margin: 0 auto 24px; border: 3px solid var(--bg); box-shadow: var(--shadow-sm);
+    }
+    .memorial-card h2 { font-size: 1.7rem; margin-bottom: 14px; }
+    .memorial-card p { font-size: 1.05rem; color: var(--ink-secondary); max-width: 520px; margin: 0 auto; }
+
+    /* FAQ */
+    .faq-list { max-width: 720px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q {
+      width: 100%; background: none; border: none; padding: 20px 24px;
+      text-align: left; font-family: var(--font); font-size: 1rem; font-weight: 600; color: var(--ink);
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; cursor: pointer;
+    }
+    .faq-arrow { width: 18px; height: 18px; stroke: var(--ink-muted); flex-shrink: 0; transition: transform 0.2s ease; }
+    .faq-item.active .faq-arrow { transform: rotate(180deg); stroke: var(--accent); }
+    .faq-a { display: none; padding: 0 24px 20px; color: var(--ink-secondary); font-size: 0.94rem; line-height: 1.72; }
+    .faq-item.active .faq-a { display: block; }
+
+    /* Privacy */
+    .privacy-card {
+      max-width: 760px; margin: 0 auto;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 40px 36px; box-shadow: var(--shadow-sm);
+    }
+    .privacy-meta { text-align: center; color: var(--ink-muted); font-size: 0.88rem; margin-bottom: 28px; }
+    .privacy-card h3 { font-size: 1.06rem; margin-top: 24px; margin-bottom: 8px; }
+    .privacy-card p, .privacy-card li { font-size: 0.94rem; color: var(--ink-secondary); line-height: 1.78; }
+    .privacy-card ul { padding-left: 20px; margin: 8px 0 12px; }
+    .privacy-card li { margin-bottom: 6px; }
+
+    /* Support */
+    .support-card {
+      max-width: 520px; margin: 0 auto; text-align: center;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 40px 32px; box-shadow: var(--shadow-sm);
+    }
+    .support-card h3 { font-size: 1.25rem; margin-bottom: 10px; }
+    .support-card p { color: var(--ink-secondary); font-size: 0.95rem; margin-bottom: 22px; }
+    .support-mail {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 24px; border-radius: var(--radius-full);
+      background: var(--bg); border: 1px solid var(--border); font-weight: 600;
     }
 
-    .feature-card h3 {
-      font-size: 1.3rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-      letter-spacing: -0.01em;
-    }
-
-    .feature-card p {
-      font-size: 0.95rem;
-      color: var(--color-text-secondary);
-      line-height: 1.7;
-    }
-
-    /* ===== Memorial Section ===== */
-    .memorial {
-      padding: 100px 0;
-      background: var(--gradient-hero);
-      text-align: center;
-    }
-
-    .memorial-content {
-      max-width: 640px;
-      margin: 0 auto;
-    }
-
-    .memorial-image {
-      width: 200px;
-      height: 200px;
-      border-radius: 50%;
-      object-fit: cover;
-      margin: 0 auto 36px;
-      box-shadow: 0 8px 40px rgba(192, 168, 255, 0.25);
-    }
-
-    .memorial h2 {
-      font-size: 2rem;
-      font-weight: 700;
-      margin-bottom: 16px;
-    }
-
-    .memorial blockquote {
-      font-size: 1.15rem;
-      color: var(--color-text-secondary);
-      font-style: italic;
-      line-height: 1.8;
-      padding: 24px 0;
-      border: none;
-    }
-
-    .memorial blockquote::before {
-      content: '\201C';
-      font-size: 3rem;
-      color: var(--color-lavender-deep);
-      display: block;
-      line-height: 1;
-      margin-bottom: 8px;
-    }
-
-    /* ===== FAQ ===== */
-    .faq {
-      padding: 100px 0;
-      background: var(--color-white);
-    }
-
-    .faq-list {
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    .faq-item {
-      border-bottom: 1px solid var(--color-border);
-    }
-
-    .faq-question {
-      width: 100%;
-      text-align: left;
-      background: none;
-      border: none;
-      padding: 24px 0;
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--color-text-primary);
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--font-family);
-      transition: var(--transition-base);
-    }
-
-    .faq-question:hover {
-      color: var(--color-primary);
-    }
-
-    .faq-arrow {
-      width: 20px;
-      height: 20px;
-      transition: var(--transition-base);
-      flex-shrink: 0;
-      margin-left: 16px;
-      stroke: var(--color-text-muted);
-    }
-
-    .faq-item.active .faq-arrow {
-      transform: rotate(180deg);
-      stroke: var(--color-primary);
-    }
-
-    .faq-answer {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.3s ease, padding 0.3s ease;
-    }
-
-    .faq-item.active .faq-answer {
-      max-height: 200px;
-      padding-bottom: 24px;
-    }
-
-    .faq-answer p {
-      font-size: 0.95rem;
-      color: var(--color-text-secondary);
-      line-height: 1.7;
-    }
-
-    /* ===== Support ===== */
-    .support {
-      padding: 80px 0;
-      background: var(--color-cream);
-      text-align: center;
-    }
-
-    .support-box {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 48px 40px;
-      background: var(--color-white);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-soft);
-    }
-
-    .support-box h3 {
-      font-size: 1.3rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .support-box p {
-      color: var(--color-text-secondary);
-      margin-bottom: 24px;
-      font-size: 0.95rem;
-    }
-
-    .support-email {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 28px;
-      background: var(--color-warm-bg);
-      border-radius: var(--radius-full);
-      font-weight: 600;
-      font-size: 1rem;
-      color: var(--color-primary);
-      border: 1px solid var(--color-border);
-      transition: var(--transition-base);
-    }
-
-    .support-email:hover {
-      background: var(--color-peach);
-      border-color: var(--color-primary-light);
-    }
-
-    /* ===== Privacy ===== */
-    .privacy {
-      padding: 80px 0;
-      background: var(--color-white);
-    }
-
-    .privacy-content {
-      max-width: 720px;
-      margin: 0 auto;
-    }
-
-    .privacy-content h2 {
-      font-size: 1.8rem;
-      font-weight: 700;
-      margin-bottom: 32px;
-      text-align: center;
-    }
-
-    .privacy-content h3 {
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin-top: 28px;
-      margin-bottom: 12px;
-      color: var(--color-text-primary);
-    }
-
-    .privacy-content p {
-      font-size: 0.95rem;
-      color: var(--color-text-secondary);
-      line-height: 1.8;
-      margin-bottom: 12px;
-    }
-
-    .privacy-content ul {
-      padding-left: 20px;
-      margin-bottom: 12px;
-    }
-
-    .privacy-content li {
-      font-size: 0.95rem;
-      color: var(--color-text-secondary);
-      line-height: 1.8;
-      margin-bottom: 4px;
-    }
-
-    /* ===== Footer ===== */
     footer {
-      padding: 40px 0;
-      background: var(--color-text-primary);
-      color: rgba(255, 255, 255, 0.6);
-      text-align: center;
-      font-size: 0.85rem;
+      border-top: 1px solid var(--border); padding: 32px 0;
+      text-align: center; color: var(--ink-muted); font-size: 0.85rem;
     }
+    .footer-links { display: flex; justify-content: center; gap: 20px; margin-bottom: 10px; flex-wrap: wrap; }
+    .footer-links a { color: var(--ink-secondary); }
 
-    footer .footer-inner {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    footer a {
-      color: rgba(255, 255, 255, 0.6);
-    }
-
-    footer a:hover {
-      color: var(--color-white);
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 24px;
-    }
-
-    /* ===== Animations ===== */
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .animate-in {
-      opacity: 0;
-      animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-    }
-
-    .delay-1 { animation-delay: 0.1s; }
-    .delay-2 { animation-delay: 0.2s; }
-    .delay-3 { animation-delay: 0.3s; }
-    .delay-4 { animation-delay: 0.4s; }
-
-    /* ===== Responsive ===== */
-    @media (max-width: 768px) {
-      .hero {
-        padding: 100px 0 60px;
-      }
-
-      .hero-content {
-        grid-template-columns: 1fr;
-        gap: 40px;
-        text-align: center;
-      }
-
-      .hero h1 {
-        font-size: 2.2rem;
-      }
-
-      .hero-desc {
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .hero-image {
-        order: -1;
-        max-width: 360px;
-        margin: 0 auto;
-      }
-
-      .features-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 64px;
-        left: 0;
-        right: 0;
-        background: var(--color-white);
-        flex-direction: column;
-        padding: 24px;
-        gap: 20px;
-        border-bottom: 1px solid var(--color-border);
-        box-shadow: var(--shadow-soft);
-      }
-
-      .nav-links.open {
-        display: flex;
-      }
-
-      .nav-toggle {
-        display: block;
-      }
-
-      .section-title {
-        font-size: 1.6rem;
-      }
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .hero { padding: 44px 0 60px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 36px; text-align: center; }
+      .hero h1 { font-size: 2.25rem; }
+      .hero-desc { margin-left: auto; margin-right: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-media { order: -1; max-width: 360px; margin: 0 auto; }
+      .features-grid { grid-template-columns: 1fr; }
+      .privacy-card { padding: 28px 22px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Navigation -->
   <nav>
     <div class="container nav-inner">
       <a href="#" class="nav-logo">
-        <span>🐾</span> 爪爪聊
+        <span class="nav-logo-badge">🐾</span>
+        <span data-i18n="brand">爪爪聊</span>
       </a>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#features">功能</a></li>
-        <li><a href="#faq">常见问题</a></li>
-        <li><a href="#support">技术支持</a></li>
-        <li><a href="#privacy">隐私政策</a></li>
-      </ul>
-      <button class="nav-toggle" id="navToggle" aria-label="菜单">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
-          <line x1="3" y1="6" x2="21" y2="6"/>
-          <line x1="3" y1="12" x2="21" y2="12"/>
-          <line x1="3" y1="18" x2="21" y2="18"/>
-        </svg>
-      </button>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#features" data-i18n="nav_features">特色</a></li>
+          <li><a href="#faq" data-i18n="nav_faq">常見問題</a></li>
+          <li><a href="#support" data-i18n="nav_support">技術支援</a></li>
+          <li><a href="#privacy" data-i18n="nav_privacy">隱私權政策</a></li>
+        </ul>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="zh-Hant">繁體</button>
+          <button class="lang-btn" data-lang="zh-Hans">简体</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
     </div>
   </nav>
 
-  <!-- Hero -->
   <header class="hero">
-    <div class="container hero-content">
-      <div class="hero-text">
-        <div class="hero-badge animate-in">🐱 AI 宠物聊天</div>
-        <h1 class="animate-in delay-1">听见<br><span class="highlight">毛孩子的心声</span></h1>
-        <p class="hero-desc animate-in delay-2">
-          如果你的毛孩子会说话，它会对你说什么？<br>
-          爪爪聊用 AI 为每只宠物创造独一无二的灵魂，让你随时随地和它们聊天。<br>
-          <strong>仅需 3 元，解锁全部功能。</strong>
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-tag" data-i18n="hero_badge">iOS · AI 毛孩陪伴</div>
+        <h1 data-i18n-html="hero_title">留一個小角落，<br><span>和毛孩聊聊</span></h1>
+        <p class="hero-desc" data-i18n="hero_desc">
+          用 15 秒建立專屬毛孩檔案。無論是傲嬌貓咪、黏人狗狗，還是住在星星上的牠，都能用熟悉的語氣回應你的每一天。
         </p>
-        <a href="#features" class="hero-cta animate-in delay-3">
-          了解更多
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </a>
+        <div class="hero-actions">
+          <a href="#features" class="btn-primary" data-i18n="hero_cta">認識爪爪聊</a>
+          <a href="#privacy" class="btn-secondary" data-i18n="hero_privacy">隱私權政策</a>
+        </div>
       </div>
-      <div class="hero-image animate-in delay-2">
-        <img src="images/hero.png" alt="爪爪聊应用展示 - 女孩与猫咪狗狗温馨聊天" loading="eager" />
+      <div class="hero-media">
+        <img src="images/hero.png" alt="PawChat app preview" loading="eager" />
       </div>
     </div>
   </header>
 
-  <!-- Features -->
-  <section class="features" id="features">
+  <section class="section" id="features">
     <div class="container">
-      <h2 class="section-title">为什么选择爪爪聊</h2>
-      <p class="section-subtitle">每一个功能，都是为了让你和毛孩子的连接更近一步</p>
+      <h2 class="section-title" data-i18n="features_title">專為毛孩打造的日常陪伴</h2>
+      <p class="section-subtitle" data-i18n="features_sub">沒有多餘干擾，只保留你們之間最溫暖的對話</p>
       <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">📋</div>
-          <h3>专属宠物档案</h3>
-          <p>为你的毛孩子建立详细档案，记录名字、品种、生日和性格特点。还有趣味 MBTI 测评，发现它隐藏的人格魅力。你对它了解越多，它就越像「它自己」。</p>
+        <div class="card">
+          <div class="feature-icon">🐾</div>
+          <h3 data-i18n="f1_title">15 秒建立毛孩檔案</h3>
+          <p data-i18n="f1_desc">選一張照片、填名字與物種，挑 1 至 3 個性格標籤即可開聊。之後也能隨時在檔案頁完成趣味 MBTI 測驗，讓性格更立體。</p>
         </div>
-        <div class="feature-card">
+        <div class="card">
           <div class="feature-icon">💬</div>
-          <h3>AI 智能聊天</h3>
-          <p>基于宠物独特的性格档案生成对话。傲娇的橘猫会用屁股对着你，热情的金毛会疯狂摇尾巴。支持上下文记忆，聊得越多，它越懂你的心。</p>
+          <h3 data-i18n="f2_title">自然對話與看圖互動</h3>
+          <p data-i18n="f2_desc">根據物種與個性生成真實語氣，支援傳送照片讓毛孩看懂畫面並回應，也能為毛孩生成可愛笑臉頭像。</p>
         </div>
-        <div class="feature-card">
+        <div class="card">
           <div class="feature-icon">🔔</div>
-          <h3>主动关怀消息</h3>
-          <p>它会主动找你聊天——早上叫你起床，午后撒个娇，深夜提醒你早点睡。不再只是等待你的回复，而是真的会「想你」。</p>
+          <h3 data-i18n="f3_title">主動關心與桌面小工具</h3>
+          <p data-i18n="f3_desc">在合適的時段收到來自毛孩的輕聲問候，並避開深夜打擾。搭配 iOS 主畫面小工具，一眼就能看見牠現在的心情。</p>
         </div>
-        <div class="feature-card">
-          <div class="feature-icon">⭐</div>
-          <h3>喵星纪念</h3>
-          <p>为已经去了远方的毛孩子保留一个温暖的角落。继续和它说说话，它会在星星上告诉你：「这里很温暖，但我最想的还是你。」</p>
+        <div class="card">
+          <div class="feature-icon">✨</div>
+          <h3 data-i18n="f4_title">多語言與新機型適配</h3>
+          <p data-i18n="f4_desc">內建繁體中文、簡體中文與 English 自由切換，完整適配 iOS 17 以上 iPhone 與摺疊雙螢幕分欄體驗。</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Memorial -->
-  <section class="memorial">
-    <div class="container memorial-content">
-      <img src="images/feature-memorial.png" alt="喵星纪念" class="memorial-image" loading="lazy" />
-      <h2>有些告别，不必说再见</h2>
-      <blockquote>
-        它或许离开了你的身边，但从未离开你的心。<br>
-        在爪爪聊，每一段回忆都值得被珍藏，每一句想念都有回应。
-      </blockquote>
+  <section class="section">
+    <div class="container">
+      <div class="memorial-card">
+        <img src="images/feature-memorial.png" alt="Star memorial" class="memorial-img" loading="lazy" />
+        <h2 data-i18n="memorial_title">有些告別，不必說再見</h2>
+        <p data-i18n="memorial_desc">為已經去到星星上的毛孩留一個溫柔的位置。想牠的時候打開聊聊，每一句思念都會有溫暖的回應。</p>
+      </div>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="faq" id="faq">
+  <section class="section" id="faq">
     <div class="container">
-      <h2 class="section-title">常见问题</h2>
-      <p class="section-subtitle">关于爪爪聊，你可能想知道的</p>
+      <h2 class="section-title" data-i18n="faq_title">常見問題</h2>
+      <p class="section-subtitle" data-i18n="faq_sub">關於爪爪聊，你可能想了解的幾件事</p>
       <div class="faq-list">
         <div class="faq-item">
-          <button class="faq-question">
-            爪爪聊需要多少钱？
-            <svg class="faq-arrow" viewBox="0 0 20 20" fill="none">
-              <path d="M5 8l5 5 5-5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <div class="faq-answer">
-            <p>爪爪聊售价仅 3 元，一次购买即可永久使用所有功能，包括 AI 聊天、宠物性格系统、主动关怀消息等，无任何内购或订阅。</p>
-          </div>
+          <button class="faq-q"><span data-i18n="q1">支援哪些寵物種類？</span><svg class="faq-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="faq-a" data-i18n="a1">支援貓咪、狗狗、鳥類、兔子、倉鼠、魚類、爬蟲及其他寵物，每種物種皆有專屬的語氣與互動風格。</div>
         </div>
         <div class="faq-item">
-          <button class="faq-question">
-            支持哪些宠物种类？
-            <svg class="faq-arrow" viewBox="0 0 20 20" fill="none">
-              <path d="M5 8l5 5 5-5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <div class="faq-answer">
-            <p>目前支持猫咪、狗狗、兔子、仓鼠、鹦鹉等多种常见宠物，每种宠物都有独特的对话风格和性格表现。</p>
-          </div>
+          <button class="faq-q"><span data-i18n="q2">聊天紀錄與照片會儲存在哪裡？</span><svg class="faq-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="faq-a" data-i18n="a2">毛孩檔案、聊天紀錄與相片均儲存在你的 iPhone 本機，無需註冊帳號。僅在發起 AI 對話、看圖或生成笑臉頭像時，會透過加密連線將當次內容送往 AI 服務即時處理，伺服器不留存你的對話與照片。</div>
         </div>
         <div class="faq-item">
-          <button class="faq-question">
-            聊天数据是否安全？
-            <svg class="faq-arrow" viewBox="0 0 20 20" fill="none">
-              <path d="M5 8l5 5 5-5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <div class="faq-answer">
-            <p>所有聊天记录和宠物数据均存储在你的设备本地，我们不会上传或存储你的任何个人数据。你的隐私由你完全掌控。</p>
-          </div>
+          <button class="faq-q"><span data-i18n="q3">可以在 App 內切換語言嗎？</span><svg class="faq-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="faq-a" data-i18n="a3">可以。前往「設定 → 語言」即可在跟隨系統、繁體中文、簡體中文與 English 之間即時切換，毛孩的回覆語言也會同步配合。</div>
         </div>
         <div class="faq-item">
-          <button class="faq-question">
-            如何为宠物设置性格？
-            <svg class="faq-arrow" viewBox="0 0 20 20" fill="none">
-              <path d="M5 8l5 5 5-5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <div class="faq-answer">
-            <p>创建宠物档案时，你可以选择性格标签（如傲娇、粘人、高冷等），还可以通过 16 道趣味问答完成 MBTI 测评，让宠物的「人设」更加立体鲜活。</p>
-          </div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-question">
-            支持哪些设备？
-            <svg class="faq-arrow" viewBox="0 0 20 20" fill="none">
-              <path d="M5 8l5 5 5-5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </button>
-          <div class="faq-answer">
-            <p>爪爪聊支持 iOS 17 及以上版本的 iPhone 设备。</p>
-          </div>
+          <button class="faq-q"><span data-i18n="q4">支援哪些裝置與系統版本？</span><svg class="faq-arrow" viewBox="0 0 20 20" fill="none"><path d="M5 8l5 5 5-5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="faq-a" data-i18n="a4">支援運行 iOS 17 及以上版本的 iPhone 裝置，並已適配新機型與大螢幕分欄介面。</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Support -->
-  <section class="support" id="support">
+  <section class="section" id="support">
     <div class="container">
-      <div class="support-box">
-        <h3>需要帮助？</h3>
-        <p>如果你在使用过程中遇到任何问题，或有功能建议，欢迎随时联系我们。</p>
-        <a href="mailto:firenyf@foxmail.com" class="support-email">
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-            <path d="M2 4l7 5 7-5M2 4h14v10H2V4z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          firenyf@foxmail.com
-        </a>
+      <div class="support-card">
+        <h3 data-i18n="support_title">需要協助？</h3>
+        <p data-i18n="support_desc">若使用上遇到任何問題，或有任何想法與建議，歡迎隨時來信聯絡。</p>
+        <a href="mailto:firenyf@foxmail.com" class="support-mail">✉️ firenyf@foxmail.com</a>
       </div>
     </div>
   </section>
 
-  <!-- Privacy Policy -->
-  <section class="privacy" id="privacy">
-    <div class="container privacy-content">
-      <h2>隐私政策</h2>
-      <p>最后更新日期：2026 年 4 月 20 日</p>
+  <section class="section" id="privacy">
+    <div class="container">
+      <div class="privacy-card">
+        <h2 class="section-title" data-i18n="privacy_title">隱私權政策</h2>
+        <p class="privacy-meta" data-i18n="privacy_updated">最後更新日期：2026 年 12 月 1 日</p>
 
-      <h3>1. 概述</h3>
-      <p>爪爪聊（以下简称「本应用」）由独立开发者运营。我们深知隐私对用户的重要性，并致力于保护你的个人信息。本隐私政策说明了我们如何收集、使用和保护你的信息。</p>
+        <h3 data-i18n="p1_h">1. 概述</h3>
+        <p data-i18n="p1_p">爪爪聊（PawChat，以下稱「本應用」）由獨立開發者營運。我們重視你的隱私，並以本機優先、最小化資料處理為原則設計本應用。</p>
 
-      <h3>2. 信息收集</h3>
-      <p>本应用采用本地优先的设计理念：</p>
-      <ul>
-        <li><strong>本地存储数据：</strong>你创建的宠物档案、聊天记录、应用设置等所有数据均存储在你的设备本地，不会上传至我们的服务器。</li>
-        <li><strong>无账户要求：</strong>本应用无需注册或登录任何账户即可使用，不会收集任何身份认证相关信息。</li>
-        <li><strong>AI 对话数据：</strong>聊天内容会发送至第三方 AI 服务提供商以生成回复。我们不会存储或中转这些数据。请参阅相关服务商的隐私政策了解其数据处理方式。</li>
-      </ul>
+        <h3 data-i18n="p2_h">2. 我們如何處理你的資料</h3>
+        <ul>
+          <li data-i18n-html="p2_li1"><strong>本機優先儲存：</strong>你的毛孩檔案、聊天紀錄、相片與偏好設定皆儲存在你的裝置本機，受 iOS 系統沙盒與加密機制保護。</li>
+          <li data-i18n-html="p2_li2"><strong>無須帳號登入：</strong>本應用不要求註冊或登入帳號，也不會收集姓名、電話、電子郵件或其他個人身分資訊。</li>
+          <li data-i18n-html="p2_li3"><strong>AI 處理與無狀態中轉：</strong>當你與毛孩聊天、傳送照片或生成笑臉頭像時，當次對話上下文、圖片或頭像會經由 HTTPS 加密連線，透過位於香港的無狀態雲端代理轉發至<strong>阿里雲百煉（Model Studio / Qwen）</strong>進行即時推論。中轉代理不會將你的聊天紀錄、圖片或毛孩檔案寫入資料庫或持久儲存。</li>
+          <li data-i18n-html="p2_li4"><strong>匿名裝置識別碼（僅用於防濫用限流）：</strong>本應用會在本機產生一組隨機匿名 UUID，僅用於服務配額與防刷保護，不會與你的個人身分或 Apple ID 關聯，也不會用於廣告追蹤。</li>
+        </ul>
 
-      <h3>3. 信息使用</h3>
-      <p>我们收集的有限信息仅用于以下目的：</p>
-      <ul>
-        <li>在你的设备上存储和展示你的宠物档案与聊天记录</li>
-        <li>发送本地通知（经你授权后）以提供主动关怀消息</li>
-      </ul>
+        <h3 data-i18n="p3_h">3. 系統權限說明</h3>
+        <ul>
+          <li data-i18n="p3_li1">相機：僅在你主動拍照傳給毛孩或設定頭像時使用。</li>
+          <li data-i18n="p3_li2">相簿：僅在你主動挑選照片或儲存分享卡片時使用。</li>
+          <li data-i18n="p3_li3">通知：經你授權後，用於傳送本機排程的毛孩問候提醒，可隨時於設定中關閉。</li>
+        </ul>
 
-      <h3>4. 信息共享</h3>
-      <p>我们不会向第三方出售、交易或以其他方式转让你的个人信息。你设备上的数据由你完全掌控。</p>
+        <h3 data-i18n="p4_h">4. 資料分享與第三方</h3>
+        <p data-i18n="p4_p">我們不會出售、出租或交易你的資料，也不含任何第三方廣告 SDK 或跨 App 追蹤。除前述為提供 AI 回覆與圖像功能所必需之即時模型推論請求外，不會向第三方傳送你的內容。</p>
 
-      <h3>5. 数据安全</h3>
-      <p>所有本地数据受 iOS 系统级别的沙盒和加密机制保护。</p>
+        <h3 data-i18n="p5_h">5. 資料刪除與控制</h3>
+        <p data-i18n="p5_p">你可隨時在 App 內刪除單一毛孩檔案或直接解除安裝本應用，所有儲存在本機的資料將一併移除。</p>
 
-      <h3>6. 儿童隐私</h3>
-      <p>本应用不专门针对 13 岁以下的儿童，也不会故意收集儿童的个人信息。</p>
+        <h3 data-i18n="p6_h">6. 兒童隱私</h3>
+        <p data-i18n="p6_p">本應用並非針對 13 歲以下兒童設計，也不會刻意收集兒童之個人資訊。</p>
 
-      <h3>7. 政策变更</h3>
-      <p>我们可能会不时更新本隐私政策。任何变更将在本页面发布，并更新「最后更新日期」。建议你定期查阅本政策。</p>
-
-      <h3>8. 联系我们</h3>
-      <p>如果你对本隐私政策有任何疑问，请通过以下方式联系我们：<br>
-      邮箱：<a href="mailto:firenyf@foxmail.com">firenyf@foxmail.com</a></p>
+        <h3 data-i18n="p7_h">7. 政策更新與聯絡方式</h3>
+        <p data-i18n-html="p7_p">我們可能會隨版本調整更新本隱私權政策，並於本頁標註最新更新日期。如有任何疑問，請聯絡：<a href="mailto:firenyf@foxmail.com">firenyf@foxmail.com</a>。</p>
+      </div>
     </div>
   </section>
 
-  <!-- Footer -->
   <footer>
-    <div class="container footer-inner">
+    <div class="container">
       <div class="footer-links">
-        <a href="#features">功能介绍</a>
-        <a href="#faq">常见问题</a>
-        <a href="#support">技术支持</a>
-        <a href="#privacy">隐私政策</a>
+        <a href="#features" data-i18n="nav_features">特色</a>
+        <a href="#faq" data-i18n="nav_faq">常見問題</a>
+        <a href="#support" data-i18n="nav_support">技術支援</a>
+        <a href="#privacy" data-i18n="nav_privacy">隱私權政策</a>
       </div>
-      <p>&copy; 2026 爪爪聊. All rights reserved.</p>
+      <p>&copy; 2026 PawChat. All rights reserved.</p>
     </div>
   </footer>
 
   <script>
-    // Mobile nav toggle
-    document.getElementById('navToggle').addEventListener('click', function() {
-      document.getElementById('navLinks').classList.toggle('open');
+    const I18N = {
+      "zh-Hant": {
+        title: "爪爪聊 PawChat — 留一個小角落，和毛孩聊聊",
+        brand: "爪爪聊",
+        nav_features: "特色", nav_faq: "常見問題", nav_support: "技術支援", nav_privacy: "隱私權政策",
+        hero_badge: "iOS · AI 毛孩陪伴",
+        hero_title: "留一個小角落，<br><span>和毛孩聊聊</span>",
+        hero_desc: "用 15 秒建立專屬毛孩檔案。無論是傲嬌貓咪、黏人狗狗，還是住在星星上的牠，都能用熟悉的語氣回應你的每一天。",
+        hero_cta: "認識爪爪聊", hero_privacy: "隱私權政策",
+        features_title: "專為毛孩打造的日常陪伴",
+        features_sub: "沒有多餘干擾，只保留你們之間最溫暖的對話",
+        f1_title: "15 秒建立毛孩檔案",
+        f1_desc: "選一張照片、填名字與物種，挑 1 至 3 個性格標籤即可開聊。之後也能隨時在檔案頁完成趣味 MBTI 測驗，讓性格更立體。",
+        f2_title: "自然對話與看圖互動",
+        f2_desc: "根據物種與個性生成真實語氣，支援傳送照片讓毛孩看懂畫面並回應，也能為毛孩生成可愛笑臉頭像。",
+        f3_title: "主動關心與桌面小工具",
+        f3_desc: "在合適的時段收到來自毛孩的輕聲問候，並避開深夜打擾。搭配 iOS 主畫面小工具，一眼就能看見牠現在的心情。",
+        f4_title: "多語言與新機型適配",
+        f4_desc: "內建繁體中文、簡體中文與 English 自由切換，完整適配 iOS 17 以上 iPhone 與摺疊雙螢幕分欄體驗。",
+        memorial_title: "有些告別，不必說再見",
+        memorial_desc: "為已經去到星星上的毛孩留一個溫柔的位置。想牠的時候打開聊聊，每一句思念都會有溫暖的回應。",
+        faq_title: "常見問題", faq_sub: "關於爪爪聊，你可能想了解的幾件事",
+        q1: "支援哪些寵物種類？",
+        a1: "支援貓咪、狗狗、鳥類、兔子、倉鼠、魚類、爬蟲及其他寵物，每種物種皆有專屬的語氣與互動風格。",
+        q2: "聊天紀錄與照片會儲存在哪裡？",
+        a2: "毛孩檔案、聊天紀錄與相片均儲存在你的 iPhone 本機，無需註冊帳號。僅在發起 AI 對話、看圖或生成笑臉頭像時，會透過加密連線將當次內容送往 AI 服務即時處理，伺服器不留存你的對話與照片。",
+        q3: "可以在 App 內切換語言嗎？",
+        a3: "可以。前往「設定 → 語言」即可在跟隨系統、繁體中文、簡體中文與 English 之間即時切換，毛孩的回覆語言也會同步配合。",
+        q4: "支援哪些裝置與系統版本？",
+        a4: "支援運行 iOS 17 及以上版本的 iPhone 裝置，並已適配新機型與大螢幕分欄介面。",
+        support_title: "需要協助？",
+        support_desc: "若使用上遇到任何問題，或有任何想法與建議，歡迎隨時來信聯絡。",
+        privacy_title: "隱私權政策",
+        privacy_updated: "最後更新日期：2026 年 12 月 1 日",
+        p1_h: "1. 概述",
+        p1_p: "爪爪聊（PawChat，以下稱「本應用」）由獨立開發者營運。我們重視你的隱私，並以本機優先、最小化資料處理為原則設計本應用。",
+        p2_h: "2. 我們如何處理你的資料",
+        p2_li1: "<strong>本機優先儲存：</strong>你的毛孩檔案、聊天紀錄、相片與偏好設定皆儲存在你的裝置本機，受 iOS 系統沙盒與加密機制保護。",
+        p2_li2: "<strong>無須帳號登入：</strong>本應用不要求註冊或登入帳號，也不會收集姓名、電話、電子郵件或其他個人身分資訊。",
+        p2_li3: "<strong>AI 處理與無狀態中轉：</strong>當你與毛孩聊天、傳送照片或生成笑臉頭像時，當次對話上下文、圖片或頭像會經由 HTTPS 加密連線，透過位於香港的無狀態雲端代理轉發至<strong>阿里雲百煉（Model Studio / Qwen）</strong>進行即時推論。中轉代理不會將你的聊天紀錄、圖片或毛孩檔案寫入資料庫或持久儲存。",
+        p2_li4: "<strong>匿名裝置識別碼（僅用於防濫用限流）：</strong>本應用會在本機產生一組隨機匿名 UUID，僅用於服務配額與防刷保護，不會與你的個人身分或 Apple ID 關聯，也不會用於廣告追蹤。",
+        p3_h: "3. 系統權限說明",
+        p3_li1: "相機：僅在你主動拍照傳給毛孩或設定頭像時使用。",
+        p3_li2: "相簿：僅在你主動挑選照片或儲存分享卡片時使用。",
+        p3_li3: "通知：經你授權後，用於傳送本機排程的毛孩問候提醒，可隨時於設定中關閉。",
+        p4_h: "4. 資料分享與第三方",
+        p4_p: "我們不會出售、出租或交易你的資料，也不含任何第三方廣告 SDK 或跨 App 追蹤。除前述為提供 AI 回覆與圖像功能所必需之即時模型推論請求外，不會向第三方傳送你的內容。",
+        p5_h: "5. 資料刪除與控制",
+        p5_p: "你可隨時在 App 內刪除單一毛孩檔案或直接解除安裝本應用，所有儲存在本機的資料將一併移除。",
+        p6_h: "6. 兒童隱私",
+        p6_p: "本應用並非針對 13 歲以下兒童設計，也不會刻意收集兒童之個人資訊。",
+        p7_h: "7. 政策更新與聯絡方式",
+        p7_p: "我們可能會隨版本調整更新本隱私權政策，並於本頁標註最新更新日期。如有任何疑問，請聯絡：<a href=\"mailto:firenyf@foxmail.com\">firenyf@foxmail.com</a>。"
+      },
+      "zh-Hans": {
+        title: "爪爪聊 PawChat — 留一个小角落，和毛孩子聊聊",
+        brand: "爪爪聊",
+        nav_features: "特色", nav_faq: "常见问题", nav_support: "技术支持", nav_privacy: "隐私政策",
+        hero_badge: "iOS · AI 毛孩子陪伴",
+        hero_title: "留一个小角落，<br><span>和毛孩子聊聊</span>",
+        hero_desc: "用 15 秒建立专属毛孩子档案。无论是傲娇猫咪、粘人狗狗，还是住在星星上的它，都能用熟悉的语气回应你的每一天。",
+        hero_cta: "认识爪爪聊", hero_privacy: "隐私政策",
+        features_title: "专为毛孩子打造的日常陪伴",
+        features_sub: "没有多余干扰，只保留你们之间最温暖的对话",
+        f1_title: "15 秒建立毛孩子档案",
+        f1_desc: "选一张照片、填名字与物种，挑 1 至 3 个性格标签即可开聊。之后也能随时在档案页完成趣味 MBTI 测评，让性格更立体。",
+        f2_title: "自然对话与看图互动",
+        f2_desc: "根据物种与个性生成真实语气，支持发送照片让毛孩子看懂画面并回应，也能为毛孩子生成可爱笑脸头像。",
+        f3_title: "主动关心与桌面小组件",
+        f3_desc: "在合适的时段收到来自毛孩子的轻声问候，并避开深夜打扰。搭配 iOS 主屏幕小组件，一眼就能看见它现在的心情。",
+        f4_title: "多语言与新机型适配",
+        f4_desc: "内置繁体中文、简体中文与 English 自由切换，完整适配 iOS 17 及以上 iPhone 与折叠双屏分栏体验。",
+        memorial_title: "有些告别，不必说再见",
+        memorial_desc: "为已经去到星星上的毛孩子留一个温柔的位置。想它的时候打开聊聊，每一句思念都会有温暖的回应。",
+        faq_title: "常见问题", faq_sub: "关于爪爪聊，你可能想了解的几件事",
+        q1: "支持哪些宠物种类？",
+        a1: "支持猫咪、狗狗、鸟类、兔子、仓鼠、鱼类、爬虫及其他宠物，每种物种都有专属的语气与互动风格。",
+        q2: "聊天记录与照片会存储在哪里？",
+        a2: "毛孩子档案、聊天记录与照片均存储在你的 iPhone 本地，无需注册账号。仅在发起 AI 对话、看图或生成笑脸头像时，会通过加密连接将当次内容发往 AI 服务即时处理，服务器不留存你的对话与照片。",
+        q3: "可以在 App 内切换语言吗？",
+        a3: "可以。前往「设置 → 语言」即可在跟随系统、繁體中文、简体中文与 English 之间即时切换，毛孩子的回复语言也会同步配合。",
+        q4: "支持哪些设备与系统版本？",
+        a4: "支持运行 iOS 17 及以上版本的 iPhone 设备，并已适配新机型与大屏分栏界面。",
+        support_title: "需要帮助？",
+        support_desc: "如在使用中遇到任何问题，或有功能建议，欢迎随时来信联系。",
+        privacy_title: "隐私政策",
+        privacy_updated: "最后更新日期：2026 年 12 月 1 日",
+        p1_h: "1. 概述",
+        p1_p: "爪爪聊（PawChat，以下简称「本应用」）由独立开发者运营。我们重视你的隐私，并以本地优先、最小化数据处理为原则设计本应用。",
+        p2_h: "2. 我们如何处理你的数据",
+        p2_li1: "<strong>本地优先存储：</strong>你的毛孩子档案、聊天记录、照片与偏好设置均存储在你的设备本地，受 iOS 系统沙盒与加密机制保护。",
+        p2_li2: "<strong>无需账号登录：</strong>本应用不要求注册或登录账号，也不会收集姓名、电话、邮箱或其他个人身份信息。",
+        p2_li3: "<strong>AI 处理与无状态中转：</strong>当你与毛孩子聊天、发送照片或生成笑脸头像时，当次对话上下文、图片或头像会经由 HTTPS 加密连接，通过位于香港的无状态云端代理转发至<strong>阿里云百炼（Model Studio / Qwen）</strong>进行即时推理。中转代理不会将你的聊天记录、图片或毛孩子档案写入数据库或持久存储。",
+        p2_li4: "<strong>匿名设备标识符（仅用于防滥用限流）：</strong>本应用会在本地生成一组随机匿名 UUID，仅用于服务配额与防刷保护，不会与你的个人身份或 Apple ID 关联，也不会用于广告跟踪。",
+        p3_h: "3. 系统权限说明",
+        p3_li1: "相机：仅在你主动拍照发给毛孩子或设置头像时使用。",
+        p3_li2: "相册：仅在你主动挑选照片或保存分享卡片时使用。",
+        p3_li3: "通知：经你授权后，用于发送本地排程的毛孩子问候提醒，可随时在设置中关闭。",
+        p4_h: "4. 数据共享与第三方",
+        p4_p: "我们不会出售、出租或交易你的数据，也不包含任何第三方广告 SDK 或跨 App 跟踪。除前述为提供 AI 回复与图像功能所必需的即时模型推理请求外，不会向第三方传输你的内容。",
+        p5_h: "5. 数据删除与控制",
+        p5_p: "你可随时在 App 内删除单个毛孩子档案或直接卸载本应用，所有存储在本地的数据将一并移除。",
+        p6_h: "6. 儿童隐私",
+        p6_p: "本应用并非面向 13 岁以下儿童设计，也不会刻意收集儿童的个人信息。",
+        p7_h: "7. 政策更新与联系方式",
+        p7_p: "我们可能会随版本迭代更新本隐私政策，并在本页标注最新更新日期。如有任何疑问，请联系：<a href=\"mailto:firenyf@foxmail.com\">firenyf@foxmail.com</a>。"
+      },
+      "en": {
+        title: "PawChat — A quiet corner to chat with your pet",
+        brand: "PawChat",
+        nav_features: "Features", nav_faq: "FAQ", nav_support: "Support", nav_privacy: "Privacy Policy",
+        hero_badge: "iOS · AI Pet Companion",
+        hero_title: "A quiet corner<br><span>to chat with your pet</span>",
+        hero_desc: "Create your pet's profile in 15 seconds. Whether it's a sassy cat, a loyal pup, or a beloved companion watching from the stars, hear them reply in a voice that feels like theirs.",
+        hero_cta: "Explore PawChat", hero_privacy: "Privacy Policy",
+        features_title: "Warm daily companionship, thoughtfully crafted",
+        features_sub: "No clutter, no noise — just natural conversations with your pet.",
+        f1_title: "15-Second Pet Profile",
+        f1_desc: "Add a photo, name, species, and 1–3 personality traits to start chatting right away. Take the optional MBTI quiz anytime from their profile.",
+        f2_title: "Natural Chat & Photo Understanding",
+        f2_desc: "Species-aware personality replies, photo sharing so your pet sees what you send, and AI-generated smiling avatars.",
+        f3_title: "Gentle Check-Ins & Home Widgets",
+        f3_desc: "Receive warm proactive greetings that respect quiet nighttime hours, plus iOS Home Screen widgets showing what your pet is up to.",
+        f4_title: "Multi-Language & Modern iPhone Ready",
+        f4_desc: "Switch seamlessly between Traditional Chinese, Simplified Chinese, and English right in Settings, with full adaptive layouts for iOS 17+ and foldable dual displays.",
+        memorial_title: "Some goodbyes don't have to be forever",
+        memorial_desc: "Keep a gentle space for pets who have crossed the rainbow bridge. Whenever you miss them, open PawChat for a comforting reply.",
+        faq_title: "Frequently Asked Questions", faq_sub: "Everything you need to know about PawChat",
+        q1: "Which pets are supported?",
+        a1: "Cats, dogs, birds, rabbits, hamsters, fish, reptiles, and other companions — each with its own natural voice and interaction style.",
+        q2: "Where are my chats and photos stored?",
+        a2: "Your pet profiles, chat history, and photos stay on your iPhone with no account required. Only when you request an AI reply, photo description, or smiling avatar is the current payload sent over HTTPS for real-time inference; it is not stored on our servers.",
+        q3: "Can I switch languages inside the app?",
+        a3: "Yes. Go to Settings → Language to switch instantly between System, Traditional Chinese, Simplified Chinese, and English. Your pet's AI replies adapt automatically.",
+        q4: "Which devices are supported?",
+        a4: "iPhone running iOS 17 or later, including adaptive layouts for modern and wide-screen displays.",
+        support_title: "Need help?",
+        support_desc: "Questions, bug reports, or feedback? Reach out anytime.",
+        privacy_title: "Privacy Policy",
+        privacy_updated: "Last updated: December 1, 2026",
+        p1_h: "1. Overview",
+        p1_p: "PawChat is operated by an independent developer. We design PawChat with a local-first, data-minimal approach to protect your privacy.",
+        p2_h: "2. How We Handle Data",
+        p2_li1: "<strong>Local-First Storage:</strong> Pet profiles, chat history, photos, and settings are stored locally on your device, protected by iOS sandboxing and encryption.",
+        p2_li2: "<strong>No Account Required:</strong> PawChat does not require sign-up or login and does not collect your name, phone number, email, or personal identity.",
+        p2_li3: "<strong>AI Processing & Stateless Relay:</strong> When generating replies, describing photos, or creating smiling avatars, the relevant request content is sent over HTTPS through our stateless Hong Kong cloud relay to <strong>Alibaba Cloud Model Studio (DashScope / Qwen)</strong> for real-time inference. Our relay does not persist your messages, images, or pet profiles.",
+        p2_li4: "<strong>Anonymous Device ID (Abuse Prevention Only):</strong> The app generates a random local UUID sent only for fair-use rate limiting. It is never linked to your identity or Apple ID and is never used for ad tracking.",
+        p3_h: "3. System Permissions",
+        p3_li1: "Camera: Used only when you take a photo for chat or a pet avatar.",
+        p3_li2: "Photo Library: Used only when you choose photos or save share cards.",
+        p3_li3: "Notifications: Used with your permission for locally scheduled pet greetings, toggleable anytime in Settings.",
+        p4_h: "4. Data Sharing & Third Parties",
+        p4_p: "We do not sell, rent, or trade your data, and PawChat contains no third-party ad SDKs or cross-app tracking. Data leaves your device solely for the real-time AI inference described above.",
+        p5_h: "5. Deletion & Control",
+        p5_p: "You can delete any pet profile inside the app or uninstall PawChat at any time to remove all local data.",
+        p6_h: "6. Children's Privacy",
+        p6_p: "PawChat is not directed to children under 13 and does not knowingly collect personal information from children.",
+        p7_h: "7. Updates & Contact",
+        p7_p: "We may update this policy as PawChat evolves and will update the date above. Questions? Contact <a href=\"mailto:firenyf@foxmail.com\">firenyf@foxmail.com</a>."
+      }
+    };
+
+    function applyLang(lang) {
+      const dict = I18N[lang] || I18N["zh-Hant"];
+      document.documentElement.lang = lang;
+      document.title = dict.title;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const key = el.getAttribute("data-i18n-html");
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+      });
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyLang(btn.getAttribute("data-lang")));
     });
 
-    // Close mobile nav on link click
-    document.querySelectorAll('.nav-links a').forEach(function(link) {
-      link.addEventListener('click', function() {
-        document.getElementById('navLinks').classList.remove('open');
+    document.querySelectorAll(".faq-q").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = btn.parentElement;
+        const wasActive = item.classList.contains("active");
+        document.querySelectorAll(".faq-item").forEach(el => el.classList.remove("active"));
+        if (!wasActive) item.classList.add("active");
       });
     });
 
-    // FAQ accordion
-    document.querySelectorAll('.faq-question').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        var item = this.parentElement;
-        var isActive = item.classList.contains('active');
-        // Close all
-        document.querySelectorAll('.faq-item').forEach(function(el) {
-          el.classList.remove('active');
-        });
-        // Toggle current
-        if (!isActive) {
-          item.classList.add('active');
-        }
-      });
-    });
-
-    // Scroll animations
-    var observer = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translateY(0)';
-        }
-      });
-    }, { threshold: 0.1 });
-
-    document.querySelectorAll('.feature-card, .memorial-content, .faq-item, .support-box').forEach(function(el) {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(20px)';
-      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-      observer.observe(el);
-    });
+    const navLang = (navigator.language || "").toLowerCase();
+    const initial = navLang.startsWith("en") ? "en" : (navLang.includes("cn") || navLang.includes("hans")) ? "zh-Hans" : "zh-Hant";
+    applyLang(initial);
   </script>
-
 </body>
 </html>

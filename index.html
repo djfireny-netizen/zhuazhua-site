@@ -312,7 +312,7 @@
     <div class="container">
       <div class="privacy-card">
         <h2 class="section-title" data-i18n="privacy_title">隱私權政策</h2>
-        <p class="privacy-meta" data-i18n="privacy_updated">最後更新日期：2026 年 12 月 1 日</p>
+        <p class="privacy-meta" data-i18n="privacy_updated">最後更新日期：2026 年 12 月 2 日</p>
 
         <h3 data-i18n="p1_h">1. 概述</h3>
         <p data-i18n="p1_p">爪爪聊（PawChat，以下稱「本應用」）由獨立開發者營運。我們重視你的隱私，並以本機優先、最小化資料處理為原則設計本應用。</p>
@@ -320,9 +320,9 @@
         <h3 data-i18n="p2_h">2. 我們如何處理你的資料</h3>
         <ul>
           <li data-i18n-html="p2_li1"><strong>本機優先儲存：</strong>你的毛孩檔案、聊天紀錄、相片與偏好設定皆儲存在你的裝置本機，受 iOS 系統沙盒與加密機制保護。</li>
-          <li data-i18n-html="p2_li2"><strong>無須帳號登入：</strong>本應用不要求註冊或登入帳號，也不會收集姓名、電話、電子郵件或其他個人身分資訊。</li>
-          <li data-i18n-html="p2_li3"><strong>AI 處理與無狀態中轉：</strong>當你與毛孩聊天、傳送照片或生成笑臉頭像時，當次對話上下文、圖片或頭像會經由 HTTPS 加密連線，透過位於香港的無狀態雲端代理轉發至<strong>阿里雲百煉（Model Studio / Qwen）</strong>進行即時推論。中轉代理不會將你的聊天紀錄、圖片或毛孩檔案寫入資料庫或持久儲存。</li>
-          <li data-i18n-html="p2_li4"><strong>匿名裝置識別碼（僅用於防濫用限流）：</strong>本應用會在本機產生一組隨機匿名 UUID，僅用於服務配額與防刷保護，不會與你的個人身分或 Apple ID 關聯，也不會用於廣告追蹤。</li>
+          <li data-i18n-html="p2_li2"><strong>免登入即可使用（可選 Apple 雲端備份）：</strong>本應用支援不登入帳號直接使用全部核心功能，不要求收集姓名或電子郵件。若你主動開啟「雲端備份」並透過 Sign in with Apple 登入，我們僅使用匿名系統識別碼加密備份你的毛孩檔案、聊天紀錄、頭像與相片至阿里雲香港區域（RDS PostgreSQL 與私有 OSS），供換機或重裝恢復使用。</li>
+          <li data-i18n-html="p2_li3"><strong>AI 處理與無狀態中轉：</strong>當你與毛孩聊天、傳送照片或生成笑臉頭像時，當次對話上下文、圖片或頭像會經由 HTTPS 加密連線，透過位於香港的無狀態雲端代理轉發至<strong>阿里雲百煉（Model Studio / Qwen）</strong>進行即時推論。中轉代理不會將即時推論內容寫入模型訓練或額外紀錄。</li>
+          <li data-i18n-html="p2_li4"><strong>匿名裝置識別碼（僅用於防濫用限流）：</strong>本應用會在本機產生一組隨機匿名 UUID，僅用於服務配額與防刷保護，不會用於廣告追蹤。</li>
         </ul>
 
         <h3 data-i18n="p3_h">3. 系統權限說明</h3>
@@ -333,10 +333,10 @@
         </ul>
 
         <h3 data-i18n="p4_h">4. 資料分享與第三方</h3>
-        <p data-i18n="p4_p">我們不會出售、出租或交易你的資料，也不含任何第三方廣告 SDK 或跨 App 追蹤。除前述為提供 AI 回覆與圖像功能所必需之即時模型推論請求外，不會向第三方傳送你的內容。</p>
+        <p data-i18n="p4_p">我們不會出售、出租或交易你的資料，也不含任何第三方廣告 SDK 或跨 App 追蹤。除上述即時 AI 推論與你主動開啟的雲端備份儲存外，不會向第三方傳送你的內容。</p>
 
         <h3 data-i18n="p5_h">5. 資料刪除與控制</h3>
-        <p data-i18n="p5_p">你可隨時在 App 內刪除單一毛孩檔案或直接解除安裝本應用，所有儲存在本機的資料將一併移除。</p>
+        <p data-i18n="p5_p">你可隨時在 App 內刪除單一毛孩檔案，或在「設定 → 雲端備份 → 註銷帳號」撤回 Apple 登入授權並永久刪除香港伺服器上的全部雲端資料（亦可自由選擇是否保留本機離線資料）。</p>
 
         <h3 data-i18n="p6_h">6. 兒童隱私</h3>
         <p data-i18n="p6_p">本應用並非針對 13 歲以下兒童設計，也不會刻意收集兒童之個人資訊。</p>
@@ -385,7 +385,7 @@
         q1: "支援哪些寵物種類？",
         a1: "支援貓咪、狗狗、鳥類、兔子、倉鼠、魚類、爬蟲及其他寵物，每種物種皆有專屬的語氣與互動風格。",
         q2: "聊天紀錄與照片會儲存在哪裡？",
-        a2: "毛孩檔案、聊天紀錄與相片均儲存在你的 iPhone 本機，無需註冊帳號。僅在發起 AI 對話、看圖或生成笑臉頭像時，會透過加密連線將當次內容送往 AI 服務即時處理，伺服器不留存你的對話與照片。",
+        a2: "毛孩檔案、聊天紀錄與相片預設儲存在你的 iPhone 本機，免登入即可使用。如果你主動開啟「雲端備份」，資料會加密備份至阿里雲香港安全伺服器，並在「設定 → 雲端備份 → 註銷帳號」支援一鍵撤回授權與永久刪除。",
         q3: "可以在 App 內切換語言嗎？",
         a3: "可以。前往「設定 → 語言」即可在跟隨系統、繁體中文、簡體中文與 English 之間即時切換，毛孩的回覆語言也會同步配合。",
         q4: "支援哪些裝置與系統版本？",
@@ -393,22 +393,22 @@
         support_title: "需要協助？",
         support_desc: "若使用上遇到任何問題，或有任何想法與建議，歡迎隨時來信聯絡。",
         privacy_title: "隱私權政策",
-        privacy_updated: "最後更新日期：2026 年 12 月 1 日",
+        privacy_updated: "最後更新日期：2026 年 12 月 2 日",
         p1_h: "1. 概述",
         p1_p: "爪爪聊（PawChat，以下稱「本應用」）由獨立開發者營運。我們重視你的隱私，並以本機優先、最小化資料處理為原則設計本應用。",
         p2_h: "2. 我們如何處理你的資料",
         p2_li1: "<strong>本機優先儲存：</strong>你的毛孩檔案、聊天紀錄、相片與偏好設定皆儲存在你的裝置本機，受 iOS 系統沙盒與加密機制保護。",
-        p2_li2: "<strong>無須帳號登入：</strong>本應用不要求註冊或登入帳號，也不會收集姓名、電話、電子郵件或其他個人身分資訊。",
-        p2_li3: "<strong>AI 處理與無狀態中轉：</strong>當你與毛孩聊天、傳送照片或生成笑臉頭像時，當次對話上下文、圖片或頭像會經由 HTTPS 加密連線，透過位於香港的無狀態雲端代理轉發至<strong>阿里雲百煉（Model Studio / Qwen）</strong>進行即時推論。中轉代理不會將你的聊天紀錄、圖片或毛孩檔案寫入資料庫或持久儲存。",
-        p2_li4: "<strong>匿名裝置識別碼（僅用於防濫用限流）：</strong>本應用會在本機產生一組隨機匿名 UUID，僅用於服務配額與防刷保護，不會與你的個人身分或 Apple ID 關聯，也不會用於廣告追蹤。",
+        p2_li2: "<strong>免登入即可使用（可選 Apple 雲端備份）：</strong>本應用支援不登入帳號直接使用全部核心功能，不要求收集姓名或電子郵件。若你主動開啟「雲端備份」並透過 Sign in with Apple 登入，我們僅使用匿名系統識別碼加密備份你的毛孩檔案、聊天紀錄、頭像與相片至阿里雲香港區域（RDS PostgreSQL 與私有 OSS），供換機或重裝恢復使用。",
+        p2_li3: "<strong>AI 處理與無狀態中轉：</strong>當你與毛孩聊天、傳送照片或生成笑臉頭像時，當次對話上下文、圖片或頭像會經由 HTTPS 加密連線，透過位於香港的無狀態雲端代理轉發至<strong>阿里雲百煉（Model Studio / Qwen）</strong>進行即時推論。中轉代理不會將即時推論內容寫入模型訓練或額外紀錄。",
+        p2_li4: "<strong>匿名裝置識別碼（僅用於防濫用限流）：</strong>本應用會在本機產生一組隨機匿名 UUID，僅用於服務配額與防刷保護，不會用於廣告追蹤。",
         p3_h: "3. 系統權限說明",
         p3_li1: "相機：僅在你主動拍照傳給毛孩或設定頭像時使用。",
         p3_li2: "相簿：僅在你主動挑選照片或儲存分享卡片時使用。",
         p3_li3: "通知：經你授權後，用於傳送本機排程的毛孩問候提醒，可隨時於設定中關閉。",
         p4_h: "4. 資料分享與第三方",
-        p4_p: "我們不會出售、出租或交易你的資料，也不含任何第三方廣告 SDK 或跨 App 追蹤。除前述為提供 AI 回覆與圖像功能所必需之即時模型推論請求外，不會向第三方傳送你的內容。",
+        p4_p: "我們不會出售、出租或交易你的資料，也不含任何第三方廣告 SDK 或跨 App 追蹤。除上述即時 AI 推論與你主動開啟的雲端備份儲存外，不會向第三方傳送你的內容。",
         p5_h: "5. 資料刪除與控制",
-        p5_p: "你可隨時在 App 內刪除單一毛孩檔案或直接解除安裝本應用，所有儲存在本機的資料將一併移除。",
+        p5_p: "你可隨時在 App 內刪除單一毛孩檔案，或在「設定 → 雲端備份 → 註銷帳號」撤回 Apple 登入授權並永久刪除香港伺服器上的全部雲端資料（亦可自由選擇是否保留本機離線資料）。",
         p6_h: "6. 兒童隱私",
         p6_p: "本應用並非針對 13 歲以下兒童設計，也不會刻意收集兒童之個人資訊。",
         p7_h: "7. 政策更新與聯絡方式",
@@ -438,7 +438,7 @@
         q1: "支持哪些宠物种类？",
         a1: "支持猫咪、狗狗、鸟类、兔子、仓鼠、鱼类、爬虫及其他宠物，每种物种都有专属的语气与互动风格。",
         q2: "聊天记录与照片会存储在哪里？",
-        a2: "毛孩子档案、聊天记录与照片均存储在你的 iPhone 本地，无需注册账号。仅在发起 AI 对话、看图或生成笑脸头像时，会通过加密连接将当次内容发往 AI 服务即时处理，服务器不留存你的对话与照片。",
+        a2: "毛孩子档案、聊天记录与照片默认存储在你的 iPhone 本地，免登录即可使用。如果你主动开启“云端备份”，数据会加密备份至阿里云香港安全服务器，并在“设置 → 云端备份 → 注销账号”支持一键撤回授权与永久删除。",
         q3: "可以在 App 内切换语言吗？",
         a3: "可以。前往「设置 → 语言」即可在跟随系统、繁體中文、简体中文与 English 之间即时切换，毛孩子的回复语言也会同步配合。",
         q4: "支持哪些设备与系统版本？",
@@ -446,22 +446,22 @@
         support_title: "需要帮助？",
         support_desc: "如在使用中遇到任何问题，或有功能建议，欢迎随时来信联系。",
         privacy_title: "隐私政策",
-        privacy_updated: "最后更新日期：2026 年 12 月 1 日",
+        privacy_updated: "最后更新日期：2026 年 12 月 2 日",
         p1_h: "1. 概述",
         p1_p: "爪爪聊（PawChat，以下简称「本应用」）由独立开发者运营。我们重视你的隐私，并以本地优先、最小化数据处理为原则设计本应用。",
         p2_h: "2. 我们如何处理你的数据",
         p2_li1: "<strong>本地优先存储：</strong>你的毛孩子档案、聊天记录、照片与偏好设置均存储在你的设备本地，受 iOS 系统沙盒与加密机制保护。",
-        p2_li2: "<strong>无需账号登录：</strong>本应用不要求注册或登录账号，也不会收集姓名、电话、邮箱或其他个人身份信息。",
-        p2_li3: "<strong>AI 处理与无状态中转：</strong>当你与毛孩子聊天、发送照片或生成笑脸头像时，当次对话上下文、图片或头像会经由 HTTPS 加密连接，通过位于香港的无状态云端代理转发至<strong>阿里云百炼（Model Studio / Qwen）</strong>进行即时推理。中转代理不会将你的聊天记录、图片或毛孩子档案写入数据库或持久存储。",
-        p2_li4: "<strong>匿名设备标识符（仅用于防滥用限流）：</strong>本应用会在本地生成一组随机匿名 UUID，仅用于服务配额与防刷保护，不会与你的个人身份或 Apple ID 关联，也不会用于广告跟踪。",
+        p2_li2: "<strong>免登录即可使用（可选 Apple 云端备份）：</strong>本应用支持不登录账号直接使用全部核心功能，不要求收集姓名或邮箱。若你主动开启“云端备份”并通过 Sign in with Apple 登录，我们仅使用匿名系统标识符加密备份你的毛孩子档案、聊天记录、头像与照片至阿里云香港区域（RDS PostgreSQL 与私有 OSS），供换机或重装恢复使用。",
+        p2_li3: "<strong>AI 处理与无状态中转：</strong>当你与毛孩子聊天、发送照片或生成笑脸头像时，当次对话上下文、图片或头像会经由 HTTPS 加密连接，通过位于香港的无状态云端代理转发至<strong>阿里云百炼（Model Studio / Qwen）</strong>进行即时推理。中转代理不会将即时推理内容用于模型训练或额外记录。",
+        p2_li4: "<strong>匿名设备标识符（仅用于防滥用限流）：</strong>本应用会在本地生成一组随机匿名 UUID，仅用于服务配额与防刷保护，不会用于广告跟踪。",
         p3_h: "3. 系统权限说明",
         p3_li1: "相机：仅在你主动拍照发给毛孩子或设置头像时使用。",
         p3_li2: "相册：仅在你主动挑选照片或保存分享卡片时使用。",
         p3_li3: "通知：经你授权后，用于发送本地排程的毛孩子问候提醒，可随时在设置中关闭。",
         p4_h: "4. 数据共享与第三方",
-        p4_p: "我们不会出售、出租或交易你的数据，也不包含任何第三方广告 SDK 或跨 App 跟踪。除前述为提供 AI 回复与图像功能所必需的即时模型推理请求外，不会向第三方传输你的内容。",
+        p4_p: "我们不会出售、出租或交易你的数据，也不包含任何第三方广告 SDK 或跨 App 跟踪。除上述即时 AI 推理与你主动开启的云端备份存储外，不会向第三方传输你的内容。",
         p5_h: "5. 数据删除与控制",
-        p5_p: "你可随时在 App 内删除单个毛孩子档案或直接卸载本应用，所有存储在本地的数据将一并移除。",
+        p5_p: "你可随时在 App 内删除单个毛孩子档案，或在“设置 → 云端备份 → 注销账号”撤回 Apple 登录授权并永久删除香港服务器上的全部云端数据（亦可自由选择是否保留本机离线数据）。",
         p6_h: "6. 儿童隐私",
         p6_p: "本应用并非面向 13 岁以下儿童设计，也不会刻意收集儿童的个人信息。",
         p7_h: "7. 政策更新与联系方式",
@@ -491,7 +491,7 @@
         q1: "Which pets are supported?",
         a1: "Cats, dogs, birds, rabbits, hamsters, fish, reptiles, and other companions — each with its own natural voice and interaction style.",
         q2: "Where are my chats and photos stored?",
-        a2: "Your pet profiles, chat history, and photos stay on your iPhone with no account required. Only when you request an AI reply, photo description, or smiling avatar is the current payload sent over HTTPS for real-time inference; it is not stored on our servers.",
+        a2: "Your pet profiles, chat history, and photos stay on your iPhone by default with no account required. If you opt in to Cloud Backup, they are encrypted and backed up to our Hong Kong Alibaba Cloud servers, and you can revoke authorization and erase all cloud data anytime in Settings → Cloud Backup → Delete Account.",
         q3: "Can I switch languages inside the app?",
         a3: "Yes. Go to Settings → Language to switch instantly between System, Traditional Chinese, Simplified Chinese, and English. Your pet's AI replies adapt automatically.",
         q4: "Which devices are supported?",
@@ -499,22 +499,22 @@
         support_title: "Need help?",
         support_desc: "Questions, bug reports, or feedback? Reach out anytime.",
         privacy_title: "Privacy Policy",
-        privacy_updated: "Last updated: December 1, 2026",
+        privacy_updated: "Last updated: December 2, 2026",
         p1_h: "1. Overview",
         p1_p: "PawChat is operated by an independent developer. We design PawChat with a local-first, data-minimal approach to protect your privacy.",
         p2_h: "2. How We Handle Data",
         p2_li1: "<strong>Local-First Storage:</strong> Pet profiles, chat history, photos, and settings are stored locally on your device, protected by iOS sandboxing and encryption.",
-        p2_li2: "<strong>No Account Required:</strong> PawChat does not require sign-up or login and does not collect your name, phone number, email, or personal identity.",
-        p2_li3: "<strong>AI Processing & Stateless Relay:</strong> When generating replies, describing photos, or creating smiling avatars, the relevant request content is sent over HTTPS through our stateless Hong Kong cloud relay to <strong>Alibaba Cloud Model Studio (DashScope / Qwen)</strong> for real-time inference. Our relay does not persist your messages, images, or pet profiles.",
-        p2_li4: "<strong>Anonymous Device ID (Abuse Prevention Only):</strong> The app generates a random local UUID sent only for fair-use rate limiting. It is never linked to your identity or Apple ID and is never used for ad tracking.",
+        p2_li2: "<strong>No Account Required (Optional Cloud Backup):</strong> PawChat works offline-first without requiring sign-up, and does not collect your name or email address. If you opt in to Cloud Backup with Sign in with Apple, we use only an anonymous system identifier to encrypt and store your pet profiles, chats, avatars, and photos in Alibaba Cloud Hong Kong (RDS PostgreSQL and private OSS) for cross-device restore.",
+        p2_li3: "<strong>AI Processing & Stateless Relay:</strong> When generating replies, describing photos, or creating smiling avatars, the relevant request content is sent over HTTPS through our stateless Hong Kong cloud relay to <strong>Alibaba Cloud Model Studio (DashScope / Qwen)</strong> for real-time inference without model training.",
+        p2_li4: "<strong>Anonymous Device ID (Abuse Prevention Only):</strong> The app generates a random local UUID sent only for fair-use rate limiting and is never used for ad tracking.",
         p3_h: "3. System Permissions",
         p3_li1: "Camera: Used only when you take a photo for chat or a pet avatar.",
         p3_li2: "Photo Library: Used only when you choose photos or save share cards.",
         p3_li3: "Notifications: Used with your permission for locally scheduled pet greetings, toggleable anytime in Settings.",
         p4_h: "4. Data Sharing & Third Parties",
-        p4_p: "We do not sell, rent, or trade your data, and PawChat contains no third-party ad SDKs or cross-app tracking. Data leaves your device solely for the real-time AI inference described above.",
+        p4_p: "We do not sell, rent, or trade your data, and PawChat contains no third-party ad SDKs or cross-app tracking. Data leaves your device solely for real-time AI inference and optional encrypted Cloud Backup described above.",
         p5_h: "5. Deletion & Control",
-        p5_p: "You can delete any pet profile inside the app or uninstall PawChat at any time to remove all local data.",
+        p5_p: "You can delete any pet profile inside the app anytime, or open Settings → Cloud Backup → Delete Account to revoke Apple authorization and permanently erase all cloud data on our Hong Kong servers while choosing whether to keep offline data on your device.",
         p6_h: "6. Children's Privacy",
         p6_p: "PawChat is not directed to children under 13 and does not knowingly collect personal information from children.",
         p7_h: "7. Updates & Contact",
